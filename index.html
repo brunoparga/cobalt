@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobalt: reasons to invade anyone</title>
+<meta name="description" content="Spin the wheel for a strategic resource worth controlling, in any country on Earth. Satire.">
+<meta name="theme-color" content="#0a3d9e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a3d9e'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='700' font-family='Georgia,serif' fill='%23f6f2e7' text-anchor='middle'%3ECo%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Cobalt: reasons to invade anyone">
+<meta property="og:description" content="Spin the wheel for a strategic resource worth controlling, in any country on Earth. Satire.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cobalt.brunoparga.net/">
+<link rel="canonical" href="https://cobalt.brunoparga.net/">
+<link rel="preload" href="fonts/permanent-marker/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+
+<main class="page">
+
+  <header class="opening">
+    <div class="opening__words">
+      <h1>Reasons to invade anyone</h1>
+      <p>
+        The year is 2027. The imbecilic Republican regime in the US prepares to attack yet another country.
+        There are many good arguments against this, but that has never stopped people from looking for bad ones.
+        We’re here to help with that...
+      </p>
+    </div>
+    <figure class="example">
+      <a href="https://bsky.app/profile/did:plc:7qqkq2zdwq4j5jingukgtuky/post/3n5kcpo4jck2g">
+        <span class="example__source">From Bluesky:</span>
+        <img class="example__post" src="images/original-post.png" width="664" height="241"
+             alt="Cuba holds the world’s fifth-largest cobalt reserves — some 500,000 metric tons. Cobalt is critical to EV batteries, aerospace technology, and advanced military equipment. Would Trump be threatening Cuba with military action if it had no strategic minerals worth controlling?">
+      </a>
+      <figcaption>The post that started it. The ones below are ours.</figcaption>
+    </figure>
+  </header>
+
+  <section class="machine" aria-label="Post generator">
+    <div class="wheel-frame" id="wheel-frame" aria-hidden="true">
+      <svg class="rim" viewBox="-230 -230 460 460">
+        <linearGradient id="gold" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff0a8"/><stop offset="0.35" stop-color="#f0b429"/>
+          <stop offset="0.65" stop-color="#b8730d"/><stop offset="1" stop-color="#ffdf6b"/>
+        </linearGradient>
+        <circle class="rim__ring" r="228"/>
+        <circle class="rim__bulbs" r="214" pathLength="24"/>
+      </svg>
+      <svg class="lights" viewBox="-230 -230 460 460"><circle r="214" pathLength="24"/></svg>
+      <svg class="lights lights--between" viewBox="-230 -230 460 460"><circle r="214" pathLength="24"/></svg>
+      <svg class="wheel" id="wheel" viewBox="-200 -200 400 400"></svg>
+      <svg class="cap" viewBox="-200 -200 400 400">
+        <circle class="cap__hub" r="42"/>
+        <text class="cap__word">Spin!</text>
+      </svg>
+      <svg class="pointer" id="pointer" viewBox="0 -3 40 62">
+        <path d="M20 54L5 22A17 17 0 1 1 35 22Z"/><circle cx="20" cy="17" r="6"/>
+      </svg>
+    </div>
+    <div class="controls">
+      <label for="country">Who’s next?</label>
+      <select id="country">
+        <option value="">Any country</option>
+      </select>
+      <button class="button" id="spin" type="button">Spin the wheel</button>
+    </div>
+    <div class="result">
+      <p class="post" id="post" aria-live="polite">Spin the wheel and your talking point will appear here.</p>
+      <div class="result__actions" id="actions" hidden>
+        <button class="button" id="copy" type="button">Copy</button>
+        <button class="button button--quiet" id="spin-again" type="button">Spin again</button>
+        <span class="result__length" id="length"></span>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p>The wheel needs JavaScript to spin.</p></noscript>
+
+</main>
+
+<footer class="footnotes">
+  <p>
+    This is satire. Most rankings and amounts are real, but “reserves” is generous: for crops, animal products and
+    many minerals it means a year’s production. A few small countries got resources we picked by hand,
+    with ranks we mostly made up.
+  </p>
+  <p>
+    Data: <a href="https://doi.org/10.5066/P1WKQ63T">USGS Mineral Commodity Summaries 2026</a>;
+    FAO, <a href="https://www.fao.org/faostat/en/#data/QCL">FAOSTAT Crops and livestock products</a>, 2024 figures,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; and Wikipedia,
+    <a href="https://en.wikipedia.org/wiki/Gold_reserve">Gold reserve</a>, for central banks.
+    Ranked and rounded by us. None of them endorses any of this.
+  </p>
+  <p>© 2026 Bruno Parga. Done with AI assistance. Some of the best jokes are AI's.</p>
+</footer>
+
+</body>
+</html>

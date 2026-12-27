@@ -1,0 +1,222 @@
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("../fonts/permanent-marker/permanent-marker.woff2") format("woff2");
+}
+
+:root {
+  --cobalt: #0a3d9e;
+  --cobalt-deep: #072b72;
+  --paper: #f6f2e7;
+  --ink: #14203a;
+  --sulfur: #f3c53a;
+  --serif: Georgia, "Noto Serif", "Times New Roman", serif;
+  --marker: "Permanent Marker", "Comic Sans MS", cursive;
+  --sans: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--cobalt);
+  color: var(--paper);
+  font: 1.0625rem/1.55 var(--sans);
+}
+
+a { color: inherit; text-underline-offset: 0.15em; }
+
+:focus-visible { outline: 3px solid var(--sulfur); outline-offset: 3px; }
+
+.page {
+  display: grid;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font: 700 clamp(2.25rem, 6vw, 3.75rem)/1.02 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.opening { display: grid; gap: 1.5rem; }
+.opening__words p { max-width: 38em; margin: 0; }
+
+.example { margin: 0; }
+.example a { display: block; max-width: 34rem; padding: 1.25rem; border-radius: 0.5rem; background: #151d28; text-decoration: none; }
+.example__source { display: block; margin-bottom: 0.75rem; color: white; font-weight: 700; line-height: 1.2; }
+.example__post { display: block; width: 100%; height: auto; }
+.example figcaption { margin-top: 0.5rem; font-size: 0.875rem; opacity: 0.85; }
+
+/* The wheel */
+
+.machine { display: grid; gap: 1.5rem; }
+
+/* The rim stays still, the wheel turns inside it, and the cap and pointer sit on top.
+   The clip hides the corners of the turning square, which would widen the page. */
+.wheel-frame {
+  display: grid;
+  place-items: center;
+  align-content: start;
+  width: min(100%, 27rem);
+  margin: 0 auto;
+  padding: 0.75rem 0 0.5rem;
+  overflow: clip;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.wheel-frame--spinning { cursor: default; }
+.wheel-frame > * { grid-area: 1 / 1; }
+
+/* Only the round parts take clicks. */
+.wheel-frame, .lights, .cap, .pointer { pointer-events: none; }
+.rim, .wheel { border-radius: 50%; pointer-events: auto; }
+.cap, .pointer { z-index: 1; }
+
+.rim { width: 100%; box-shadow: 0 0.4rem 0 var(--cobalt-deep); }
+.rim__ring { fill: url("#gold"); stroke: var(--cobalt-deep); stroke-width: 3; }
+/* The bulbs are the round ends of dashes that have no length. */
+.rim__bulbs, .lights circle { fill: none; stroke-width: 13; stroke-linecap: round; }
+.rim__bulbs { stroke: #8f3b12; stroke-dasharray: 0 1; }
+
+/* Every other bulb lights up, and then the ones in between. Whole layers fade, which is quick to draw. */
+.lights { width: 100%; opacity: 0; animation: blink 1.4s steps(1) infinite; will-change: opacity; }
+.lights circle { stroke: #fffbe0; stroke-dasharray: 0 2; filter: drop-shadow(0 0 5px #fff3a0); }
+.lights--between { animation-delay: -0.7s; }
+.lights--between circle { stroke-dashoffset: 1; }
+.wheel-frame--spinning .lights { animation-duration: 0.4s; }
+.wheel-frame--spinning .lights--between { animation-delay: -0.2s; }
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.wheel, .cap { width: calc(100% * 400 / 460); }
+.wheel { background: var(--cobalt-deep); will-change: transform; }
+
+.slot path { stroke: var(--cobalt-deep); stroke-width: 2; }
+.slot text {
+  font: 800 15px var(--sans);
+  text-anchor: end;
+  dominant-baseline: central;
+}
+.slot:nth-child(6n + 1) { --slot: #e8203a; --label: #fff; }
+.slot:nth-child(6n + 2) { --slot: #ffd21f; --label: var(--ink); }
+.slot:nth-child(6n + 3) { --slot: #7a2fd6; --label: #fff; }
+.slot:nth-child(6n + 4) { --slot: #2fd6cf; --label: var(--ink); }
+.slot:nth-child(6n + 5) { --slot: #ff6db3; --label: var(--ink); }
+.slot:nth-child(6n + 6) { --slot: #9be33d; --label: var(--ink); }
+.slot path { fill: var(--slot); }
+.slot text { fill: var(--label); }
+.slot--won path { animation: flash 0.5s steps(1) 4; }
+@keyframes flash {
+  0% { filter: brightness(1.5); }
+  50% { filter: none; }
+}
+.peg { fill: url("#gold"); stroke: var(--cobalt-deep); stroke-width: 1.5; }
+
+.cap__hub { fill: url("#gold"); stroke: var(--cobalt-deep); stroke-width: 4; }
+.cap__word {
+  fill: #c4122b;
+  font: 25px var(--marker);
+  text-anchor: middle;
+  dominant-baseline: central;
+  rotate: -8deg;
+}
+
+.pointer {
+  place-self: start center;
+  width: 10%;
+  margin-top: -0.6rem;
+  fill: #e8203a;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transform-origin: 50% 30%;
+  will-change: transform;
+}
+.pointer circle { fill: url("#gold"); stroke: none; }
+
+.confetti { position: fixed; inset: 0; overflow: clip; pointer-events: none; }
+.confetti span { position: absolute; width: 0.6rem; height: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lights, .slot--won path { animation: none !important; }
+  .lights { opacity: 1; }
+  .lights--between { opacity: 0; }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.controls label { font: 700 1.25rem var(--serif); }
+
+select, .button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  font: 600 1rem var(--sans);
+}
+
+select { width: 14rem; padding: 0 0.75rem; background: var(--paper); color: var(--ink); }
+
+.button { padding: 0 1.25rem; background: var(--sulfur); color: var(--ink); cursor: pointer; }
+.button:hover { background: #ffd95e; }
+.button:disabled, select:disabled { opacity: 0.6; cursor: default; }
+
+/* The post */
+
+.result {
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-margin: 1rem;
+}
+
+.post { margin: 0; color: #56607a; white-space: pre-line; }
+/* A printed form, filled in with a Sharpie. */
+.post--written { color: var(--ink); font: 1.125rem/1.6 var(--serif); }
+.post__value { color: var(--cobalt); font-family: var(--marker); }
+
+.result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.result__length { font-size: 0.875rem; color: #56607a; }
+
+.button--quiet { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+.button--quiet:hover { background: #e6e0cf; }
+
+.footnotes {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) 2.5rem;
+  font-size: 0.875rem;
+}
+.footnotes p { max-width: 50em; margin: 0 0 0.75rem; opacity: 0.9; }
+
+@media (min-width: 60rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .machine { grid-template: "wheel controls" 1fr "wheel post" 3fr / 27rem minmax(0, 1fr); column-gap: 3.5rem; }
+  .wheel-frame { grid-area: wheel; }
+  .controls { grid-area: controls; align-self: end; justify-content: start; }
+  .result { grid-area: post; align-self: start; }
+}
